@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>METH Mods - Central de Downloads</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: radial-gradient(circle at 10% 20%, #0a0c1a, #03050c);
+            font-family: 'Segoe UI', system-ui, -apple-system, 'Inter', 'Poppins', 'Roboto', sans-serif;
+            min-height: 100vh;
+            padding: 1.5rem;
+            color: #f0f3ff;
+            position: relative;
+        }
+
+        /* Efeito de fundo 3D */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at 50% 30%, rgba(168, 85, 247, 0.08), transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .app-container {
+            max-width: 750px;
+            margin: 0 auto;
+            background: rgba(12, 18, 32, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: 3rem;
+            box-shadow: 0 35px 65px -20px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 0 0 1px rgba(168, 85, 247, 0.2);
+            overflow: hidden;
+            position: relative;
+            z-index: 2;
+            transform-style: preserve-3d;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .app-container:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 40px 70px -20px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+
+        .app-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.3rem 1.8rem;
+            background: linear-gradient(135deg, rgba(10, 12, 28, 0.9), rgba(5, 7, 20, 0.95));
+            border-bottom: 1px solid rgba(168, 85, 247, 0.3);
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo-area h2 {
+            font-size: 1.7rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #e9d5ff, #c084fc, #a855f7, #d946ef);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+            text-shadow: 0 2px 5px rgba(168, 85, 247, 0.3);
+            position: relative;
+        }
+
+        .logo-area p {
+            font-size: 0.7rem;
+            opacity: 0.8;
+            color: #b794f4;
+            letter-spacing: 0.5px;
+        }
+
+        .menu-dots {
+            cursor: pointer;
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.25), rgba(139, 92, 246, 0.4));
+            border-radius: 2.5rem;
+            padding: 0.7rem 1.1rem;
+            transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(168, 85, 247, 0.5);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .menu-dots:hover {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.45), rgba(139, 92, 246, 0.6));
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 8px 20px rgba(168, 85, 247, 0.3);
+        }
+
+        .menu-dots:active {
+            transform: scale(0.98);
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background: linear-gradient(135deg, #c084fc, #a855f7);
+            border-radius: 50%;
+            display: inline-block;
+            transition: 0.2s;
+            box-shadow: 0 0 6px #a855f7;
+        }
+
+        .dots-menu-popup {
+            position: fixed;
+            top: 90px;
+            right: 30px;
+            background: linear-gradient(135deg, #151b36, #0e1128);
+            backdrop-filter: blur(25px);
+            border-radius: 1.5rem;
+            padding: 0.5rem 0;
+            min-width: 250px;
+            z-index: 10000;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(168, 85, 247, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            transform-origin: top right;
+            transition: all 0.2s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+            display: none;
+            opacity: 0;
+            transform: scale(0.9);
+        }
+
+        .dots-menu-popup.show {
+            display: block;
+            opacity: 1;
+            transform: scale(1);
+            animation: menuPop3D 0.25s ease;
+        }
+
+        @keyframes menuPop3D {
+            0% {
+                opacity: 0;
+                transform: scale(0.85) translateY(-10px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .menu-item {
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #e9e9ff;
+            font-weight: 500;
+            font-size: 0.95rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            margin: 4px 8px;
+            border-radius: 1rem;
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .menu-item:hover {
+            background: linear-gradient(90deg, rgba(168, 85, 247, 0.3), rgba(139, 92, 246, 0.15));
+            transform: translateX(5px);
+        }
+
+        .menu-item.instagram {
+            color: #ff6b9d;
+        }
+
+        .menu-item.instagram:hover {
+            background: linear-gradient(90deg, rgba(225, 48, 108, 0.25), rgba(225, 48, 108, 0.1));
+        }
+
+        .admin-panel {
+            background: linear-gradient(135deg, #0c0f23, #080b1a);
+            margin: 1.2rem 1.2rem 1.8rem 1.2rem;
+            border-radius: 1.8rem;
+            padding: 1.5rem;
+            border: 1px solid rgba(168, 85, 247, 0.5);
+            box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 0 20px rgba(168, 85, 247, 0.15);
+            display: none;
+            transform: translateZ(10px);
+        }
+
+        .admin-panel.show {
+            display: block;
+            animation: panelSlide3D 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        @keyframes panelSlide3D {
+            from {
+                opacity: 0;
+                transform: translateY(-20px) scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .admin-panel h4 {
+            font-size: 1.4rem;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #e9d5ff, #c084fc);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .admin-panel input, .admin-panel textarea {
+            width: 100%;
+            background: rgba(20, 26, 50, 0.9);
+            border: 1px solid rgba(168, 85, 247, 0.4);
+            border-radius: 1.2rem;
+            padding: 12px 16px;
+            color: white;
+            margin-bottom: 14px;
+            font-family: inherit;
+            resize: vertical;
+            transition: all 0.2s;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .admin-panel input:focus, .admin-panel textarea:focus {
+            outline: none;
+            border-color: #c084fc;
+            box-shadow: 0 0 12px rgba(168, 85, 247, 0.3), inset 0 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #a855f7, #7c3aed, #6d28d9);
+            border: none;
+            border-radius: 2rem;
+            padding: 12px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            width: 100%;
+            margin: 8px 0;
+            transition: all 0.25s;
+            box-shadow: 0 5px 15px rgba(124, 58, 237, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.85rem;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(124, 58, 237, 0.45);
+        }
+
+        .btn-primary:active {
+            transform: translateY(1px);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ef4444, #b91c1c);
+            box-shadow: 0 5px 15px rgba(220, 38, 38, 0.3);
+        }
+
+        .admin-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(12px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 20000;
+            visibility: hidden;
+            opacity: 0;
+            transition: visibility 0.25s, opacity 0.25s;
+        }
+
+        .admin-modal.active {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .modal-card {
+            background: linear-gradient(135deg, #12162f, #0a0e24);
+            max-width: 90%;
+            width: 420px;
+            border-radius: 2rem;
+            padding: 2rem;
+            box-shadow: 0 40px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(168, 85, 247, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            transform: scale(0.95);
+            transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+        }
+
+        .admin-modal.active .modal-card {
+            transform: scale(1);
+        }
+
+        .modal-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #f0a, #a855f7);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .modal-card input {
+            width: 100%;
+            padding: 14px 18px;
+            background: #1a1f3a;
+            border: 1px solid #2d3458;
+            border-radius: 1.5rem;
+            color: white;
+            font-size: 1rem;
+            margin: 12px 0;
+            outline: none;
+        }
+
+        .modal-card button {
+            background: linear-gradient(135deg, #a855f7, #7c3aed);
+            border: none;
+            padding: 12px;
+            border-radius: 2rem;
+            font-weight: bold;
+            color: white;
+            width: 100%;
+            margin-top: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .error-senha {
+            color: #ff9e8f;
+            font-size: 0.8rem;
+            margin-top: 5px;
+        }
+
+        .mods-list {
+            padding: 0 1.2rem 2rem 1.2rem;
+        }
+
+        .mod-card {
+            background: linear-gradient(135deg, rgba(25, 32, 55, 0.8), rgba(18, 22, 45, 0.9));
+            backdrop-filter: blur(8px);
+            border-radius: 1.6rem;
+            padding: 1.3rem;
+            margin-bottom: 1.2rem;
+            border: 1px solid rgba(168, 85, 247, 0.35);
+            transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .mod-card:hover {
+            transform: translateY(-4px) scale(1.01);
+            border-color: rgba(168, 85, 247, 0.7);
+            box-shadow: 0 20px 35px -12px rgba(168, 85, 247, 0.25);
+        }
+
+        .mod-title {
+            font-size: 1.35rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ffffff, #d9b8ff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .mod-desc {
+            margin: 10px 0;
+            opacity: 0.85;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .download-link {
+            display: inline-block;
+            margin-top: 12px;
+            background: linear-gradient(135deg, #7c3aed, #a855f7);
+            padding: 10px 24px;
+            border-radius: 2rem;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            transition: all 0.2s;
+            font-size: 0.85rem;
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.4);
+        }
+
+        .download-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(124, 58, 237, 0.5);
+        }
+
+        .empty-mods {
+            text-align: center;
+            opacity: 0.7;
+            padding: 2.5rem;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 1.5rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 0.7rem;
+            padding: 1.2rem;
+            opacity: 0.5;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        @media (max-width: 550px) {
+            body {
+                padding: 1rem;
+            }
+            .dots-menu-popup {
+                right: 15px;
+                top: 75px;
+            }
+            .mod-title {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <div class="app-header">
+        <div class="logo-area">
+            <h2 id="appNameDynamic">🔥 METH</h2>
+            <p>mods · downloads · exclusivo</p>
+        </div>
+        <div class="menu-dots" id="menuDotsBtn">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
+    </div>
+
+    <div id="dotsPopupMenu" class="dots-menu-popup">
+        <div class="menu-item" id="adminAccessItem">
+            🛡️ Painel Administrativo
+        </div>
+        <div class="menu-item instagram" id="instagramSupportItem">
+            📷 Suporte: @pedroxz133
+        </div>
+    </div>
+
+    <div id="adminPanelContainer" class="admin-panel">
+        <h4>👑 PAINEL METH · CONTROLE TOTAL</h4>
+        <input type="text" id="appNameInput" placeholder="Nome do App (ex: METH ULTRA)" autocomplete="off">
+        <button id="updateAppNameBtn" class="btn-primary">✏️ ALTERAR NOME DO APP</button>
+        
+        <hr style="margin: 18px 0; border-color: rgba(168, 85, 247, 0.3);">
+        <h5>➕ CRIAR NOVA ABA / MOD METH</h5>
+        <input type="text" id="modTitle" placeholder="Título do Mod / Action">
+        <textarea id="modDesc" placeholder="Descrição completa do mod..."></textarea>
+        <input type="text" id="modLink" placeholder="Link para download (APK ou arquivo)">
+        <button id="addModBtn" class="btn-primary">📦 PUBLICAR MOD PARA TODOS</button>
+        
+        <hr style="margin: 18px 0; border-color: rgba(168, 85, 247, 0.3);">
+        <button id="logoutAdminBtn" class="btn-primary btn-danger" style="background: linear-gradient(135deg,#dc2626,#b91c1c);">🚪 SAIR DO PAINEL ADM</button>
+    </div>
+
+    <div class="mods-list" id="modsListArea">
+        <div class="empty-mods" id="emptyModsMsg">✨ Nenhum mod disponível ainda.<br>⚙️ Acesse o painel admin para adicionar.</div>
+    </div>
+    <div class="footer-note">
+        METH © · central oficial de mods
+    </div>
+</div>
+
+<div id="adminAuthModal" class="admin-modal">
+    <div class="modal-card">
+        <h3>🔐 Acesso METH</h3>
+        <p style="font-size:0.85rem; margin-bottom:8px;">Digite a senha secreta:</p>
+        <input type="password" id="adminPasswordInput" placeholder="Senha" autocomplete="off">
+        <button id="submitAdminPass">Acessar Painel</button>
+        <div id="authErrorMsg" class="error-senha"></div>
+        <button id="closeModalBtn" style="background:#2d2f42; margin-top:12px;">Fechar</button>
+    </div>
+</div><script>
+    // ==================== CONFIGURAÇÕES ====================
+    const ADMIN_PASSWORD = "METH7";
+    let isAdminLogged = false;
+    
+    let appConfig = {
+        appName: "🔥 METH",
+        mods: []
+    };
+    
+    const appNameDynamic = document.getElementById("appNameDynamic");
+    const adminPanelDiv = document.getElementById("adminPanelContainer");
+    const modsContainer = document.getElementById("modsListArea");
+    const emptyMsgDiv = document.getElementById("emptyModsMsg");
+    const appNameInput = document.getElementById("appNameInput");
+    const updateAppNameBtn = document.getElementById("updateAppNameBtn");
+    const modTitleInput = document.getElementById("modTitle");
+    const modDescInput = document.getElementById("modDesc");
+    const modLinkInput = document.getElementById("modLink");
+    const addModBtn = document.getElementById("addModBtn");
+    const logoutBtn = document.getElementById("logoutAdminBtn");
+    const menuDotsBtn = document.getElementById("menuDotsBtn");
+    const dotsPopup = document.getElementById("dotsPopupMenu");
+    const adminAccessItem = document.getElementById("adminAccessItem");
+    const instagramSupportItem = document.getElementById("instagramSupportItem");
+    const authModal = document.getElementById("adminAuthModal");
+    const submitPassBtn = document.getElementById("submitAdminPass");
+    const adminPasswordField = document.getElementById("adminPasswordInput");
+    const authErrorSpan = document.getElementById("authErrorMsg");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    
+    function saveDataToLocal() {
+        localStorage.setItem("METH_ModHub", JSON.stringify({ appConfig: appConfig }));
+    }
+    
+    function loadDataFromLocal() {
+        const raw = localStorage.getItem("METH_ModHub");
+        if (!raw) return;
+        try {
+            const parsed = JSON.parse(raw);
+            if (parsed.appConfig) {
+                if (parsed.appConfig.appName) appConfig.appName = parsed.appConfig.appName;
+                if (Array.isArray(parsed.appConfig.mods)) appConfig.mods = parsed.appConfig.mods;
+            }
+        } catch(e) { console.warn(e); }
+    }
+    
+    function updateAppNameUI() {
+        if (appNameDynamic) appNameDynamic.innerText = appConfig.appName;
+        if (appNameInput) appNameInput.value = appConfig.appName;
+    }
+    
+    function renderModsList() {
+        if (!modsContainer) return;
+        const existingCards = modsContainer.querySelectorAll(".mod-card");
+        existingCards.forEach(card => card.remove());
+        
+        if (!appConfig.mods || appConfig.mods.length === 0) {
+            if (emptyMsgDiv) emptyMsgDiv.style.display = "block";
+            return;
+        }
+        if (emptyMsgDiv) emptyMsgDiv.style.display = "none";
+        
+        const sortedMods = [...appConfig.mods].reverse();
+        sortedMods.forEach(mod => {
+            const modCard = document.createElement("div");
+            modCard.className = "mod-card";
+            
+            const titleEl = document.createElement("div");
+            titleEl.className = "mod-title";
+            titleEl.innerText = mod.title || "Sem título";
+            
+            const descEl = document.createElement("div");
+            descEl.className = "mod-desc";
+            descEl.innerText = mod.description || "Sem descrição adicional.";
+            
+            const linkEl = document.createElement("a");
+            linkEl.className = "download-link";
+            linkEl.href = mod.downloadLink || "#";
+            linkEl.target = "_blank";
+            linkEl.rel = "noopener noreferrer";
+            linkEl.innerText = "📲 Baixar Mod / APK";
+            if (!mod.downloadLink || mod.downloadLink === "") {
+                linkEl.style.opacity = "0.6";
+                linkEl.style.pointerEvents = "none";
+                linkEl.innerText = "🔗 Link indisponível";
+            }
+            
+            modCard.appendChild(titleEl);
+            modCard.appendChild(descEl);
+            modCard.appendChild(linkEl);
+            modsContainer.appendChild(modCard);
+        });
+    }
+    
+    function fullRefresh() {
+        updateAppNameUI();
+        renderModsList();
+        saveDataToLocal();
+    }
+    
+    function changeAppName(newName) {
+        if (!newName || newName.trim() === "") return false;
+        appConfig.appName = newName.trim();
+        updateAppNameUI();
+        saveDataToLocal();
+        return true;
+    }
+    
+    function addNewMod(title, description, downloadLink) {
+        if (!title || title.trim() === "") {
+            alert("❌ O título do mod é obrigatório!");
+            return false;
+        }
+        const newMod = {
+            id: Date.now(),
+            title: title.trim(),
+            description: description ? description.trim() : "Sem descrição",
+            downloadLink: downloadLink ? downloadLink.trim() : ""
+        };
+        appConfig.mods.push(newMod);
+        fullRefresh();
+        return true;
+    }
+    
+    function clearAdminForm() {
+        if (modTitleInput) modTitleInput.value = "";
+        if (modDescInput) modDescInput.value = "";
+        if (modLinkInput) modLinkInput.value = "";
+    }
+    
+    function closeDotsMenu() {
+        dotsPopup.classList.remove("show");
+    }
+    
+    function openDotsMenu() {
+        dotsPopup.classList.add("show");
+    }
+    
+    function toggleDotsMenu(event) {
+        event.stopPropagation();
+        if (dotsPopup.classList.contains("show")) {
+            closeDotsMenu();
+        } else {
+            openDotsMenu();
+        }
+    }
+    
+    function handleOutsideClick(event) {
+        if (!menuDotsBtn.contains(event.target) && !dotsPopup.contains(event.target)) {
+            closeDotsMenu();
+        }
+    }
+    
+    function openAuthModal() {
+        authModal.classList.add("active");
+        adminPasswordField.value = "";
+        authErrorSpan.innerText = "";
+        closeDotsMenu();
+    }
+    
+    function closeAuthModal() {
+        authModal.classList.remove("active");
+    }
+    
+    function attemptAdminLogin() {
+        const pass = adminPasswordField.value;
+        if (pass === ADMIN_PASSWORD) {
+            isAdminLogged = true;
+            closeAuthModal();
+            if (adminPanelDiv) adminPanelDiv.classList.add("show");
+            if (appNameInput) appNameInput.value = appConfig.appName;
+            alert("✅ Acesso concedido! Painel administrativo liberado.");
+        } else {
+            authErrorSpan.innerText = "❌ Senha incorreta! Acesso negado.";
+        }
+    }
+    
+    function logoutAdmin() {
+        isAdminLogged = false;
+        if (adminPanelDiv) adminPanelDiv.classList.remove("show");
+        clearAdminForm();
+        saveDataToLocal();
+        alert("👑 Você saiu do modo administrador.");
+    }
+    
+    function openInstagramSupport() {
+        window.open("https://www.instagram.com/pedroxz133", "_blank");
+        closeDotsMenu();
+    }
+    
+    function bindEvents() {
+        if (menuDotsBtn) {
+            menuDotsBtn.addEventListener("click", toggleDotsMenu);
+        }
+        
+        document.addEventListener("click", handleOutsideClick);
+        
+        if (adminAccessItem) {
+            adminAccessItem.addEventListener("click", (e) => {
+                e.stopPropagation();
+                closeDotsMenu();
+                openAuthModal();
+            });
+        }
+        
+        if (instagramSupportItem) {
+            instagramSupportItem.addEventListener("click", (e) => {
+                e.stopPropagation();
+                openInstagramSupport();
+            });
+        }
+        
+        if (submitPassBtn) {
+            submitPassBtn.addEventListener("click", attemptAdminLogin);
+        }
+        if (closeModalBtn) {
+            closeModalBtn.addEventListener("click", closeAuthModal);
+        }
+        if (adminPasswordField) {
+            adminPasswordField.addEventListener("keypress", (e) => {
+                if (e.key === "Enter") attemptAdminLogin();
+            });
+        }
+        if (authModal) {
+            authModal.addEventListener("click", (e) => {
+                if (e.target === authModal) closeAuthModal();
+            });
+        }
+        
+        if (updateAppNameBtn) {
+            updateAppNameBtn.addEventListener("click", () => {
+                if (!isAdminLogged) {
+                    alert("🔒 Você precisa estar logado como administrador!");
+                    openAuthModal();
+                    return;
+                }
+                const newName = appNameInput.value;
+                if (newName && newName.trim() !== "") {
+                    changeAppName(newName);
+                    alert(`✅ Nome do app alterado para: ${newName}`);
+                } else {
+                    alert("Digite um nome válido.");
+                }
+            });
+        }
+        
+        if (addModBtn) {
+            addModBtn.addEventListener("click", () => {
+                if (!isAdminLogged) {
+                    alert("Acesso negado! Faça login no painel admin primeiro.");
+                    openAuthModal();
+                    return;
+                }
+                const title = modTitleInput.value;
+                const desc = modDescInput.value;
+                const link = modLinkInput.value;
+                if (!title.trim()) {
+                    alert("❌ O título do MOD é obrigatório para criar uma aba.");
+                    return;
+                }
+                addNewMod(title, desc, link);
+                clearAdminForm();
+                alert("✅ Mod publicado com sucesso! Todos os usuários verão agora.");
+            });
+        }
+        
+        if (logoutBtn) {
+            logoutBtn.addEventListener("click", () => {
+                if (isAdminLogged) {
+                    logoutAdmin();
+                } else {
+                    alert("Nenhuma sessão ativa.");
+                }
+            });
+        }
+    }
+    
+    function init() {
+        loadDataFromLocal();
+        if (!appConfig.mods) appConfig.mods = [];
+        if (!appConfig.appName) appConfig.appName = "🔥 METH";
+        updateAppNameUI();
+        renderModsList();
+        isAdminLogged = false;
+        if (adminPanelDiv) adminPanelDiv.classList.remove("show");
+        bindEvents();
+        saveDataToLocal();
+    }
+    
+    init();
+</script>
+</body>
+</html>
